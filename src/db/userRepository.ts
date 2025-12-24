@@ -71,7 +71,6 @@ export class UserRepository {
       const count = result.rows.item(0)?.count ?? 0;
       return Number(count);
     } catch (error) {
-      // Intentionally ignored.
       throw error;
     }
   }
@@ -87,7 +86,6 @@ export class UserRepository {
       }
       return users;
     } catch (error) {
-      // Intentionally ignored.
       throw error;
     }
   }
@@ -105,7 +103,6 @@ export class UserRepository {
       }
       return users;
     } catch (error) {
-      // Intentionally ignored.
       throw error;
     }
   }
@@ -125,7 +122,6 @@ export class UserRepository {
       }
       return users;
     } catch (error) {
-      // Intentionally ignored.
       throw error;
     }
   }
@@ -167,7 +163,6 @@ export class UserRepository {
         await db.sqlBatch(statements);
       }
     } catch (error) {
-      // Intentionally ignored.
       throw error;
     }
   }
@@ -202,7 +197,6 @@ export class UserRepository {
       );
       return newUser;
     } catch (error) {
-      // Intentionally ignored.
       throw error;
     }
   }
@@ -227,7 +221,6 @@ export class UserRepository {
         ],
       );
     } catch (error) {
-      // Intentionally ignored.
       throw error;
     }
   }
@@ -236,7 +229,6 @@ export class UserRepository {
     try {
       await db.executeSql('DELETE FROM users WHERE id = ?', [id]);
     } catch (error) {
-      // Intentionally ignored.
       throw error;
     }
   }

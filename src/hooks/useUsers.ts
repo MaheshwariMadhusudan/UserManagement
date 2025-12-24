@@ -26,9 +26,7 @@ const resolveSyncErrorMessage = async (): Promise<string> => {
     if (state.isConnected === false || state.isInternetReachable === false) {
       return 'No internet connection. Please turn on your internet connection.';
     }
-  } catch (error) {
-    // Intentionally ignored.
-  }
+  } catch (error) {}
   return 'Unable to fetch data. Please try again later.';
 };
 
@@ -156,7 +154,6 @@ export const useUsers = () => {
           [currentTab]: offset + users.length < count,
         }));
       } catch (error) {
-        // Intentionally ignored.
         show({
           type: 'error',
           text1: 'Failed to load more users',
@@ -193,9 +190,7 @@ export const useUsers = () => {
         if (isActive) {
           setHasSyncedOnce(syncedOnce);
         }
-      } catch (error) {
-        // Intentionally ignored.
-      }
+      } catch (error) {}
 
       try {
         await loadFirstPage(initialTab.current, initialSearch.current);
@@ -218,7 +213,6 @@ export const useUsers = () => {
             setItem(SYNC_ONCE_KEY, 'true');
           }
         } catch (_error) {
-          // Intentionally ignored.
           const message = await resolveSyncErrorMessage();
           if (isActive) {
             setSyncError(message);
@@ -247,7 +241,6 @@ export const useUsers = () => {
       await loadFirstPage(tab, debouncedSearch);
       setSyncError(null);
     } catch (error) {
-      // Intentionally ignored.
       const message = await resolveSyncErrorMessage();
       setSyncError(message);
     } finally {
@@ -298,7 +291,6 @@ export const useUsers = () => {
           visibilityTime: 1500,
         });
       } catch (error) {
-        // Intentionally ignored.
         show({
           type: 'error',
           text1: 'Failed to add user',
@@ -320,7 +312,6 @@ export const useUsers = () => {
           visibilityTime: 1500,
         });
       } catch (error) {
-        // Intentionally ignored.
         show({
           type: 'error',
           text1: 'Failed to edit user details',
@@ -342,7 +333,6 @@ export const useUsers = () => {
           visibilityTime: 1500,
         });
       } catch (error) {
-        // Intentionally ignored.
         show({
           type: 'error',
           text1: 'Failed to delete user',
