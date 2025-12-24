@@ -55,6 +55,9 @@ yarn-error.log
 # Bundle artifact
 *.jsbundle
 
+# App secrets
+aws-exports.js
+
 # Ruby / CocoaPods
 **/Pods/
 /vendor/bundle/

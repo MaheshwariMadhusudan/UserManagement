@@ -1,0 +1,3 @@
+{
+    "i18next.i18nPaths": "/Users/madhusudanmaheshwari/Desktop/UserManagement/ios/Pods/RCT-Folly/folly/lang,/Users/madhusudanmaheshwari/Desktop/UserManagement/ios/Pods/boost/boost/locale,/Users/madhusudanmaheshwari/Desktop/UserManagement/ios/Pods/Headers/Private/RCT-Folly/folly/lang,/Users/madhusudanmaheshwari/Desktop/UserManagement/ios/Pods/Headers/Public/RCT-Folly/folly/lang,/Users/madhusudanmaheshwari/Desktop/UserManagement/vendor/bundle/ruby/2.7.0/gems/i18n-1.14.8/lib/i18n,/Users/madhusudanmaheshwari/Desktop/UserManagement/vendor/bundle/ruby/2.7.0/gems/activesupport-7.0.10/lib/active_support/locale,/Users/madhusudanmaheshwari/Desktop/UserManagement/vendor/bundle/ruby/2.7.0/gems/i18n-1.14.8/lib/i18n/locale"
+}

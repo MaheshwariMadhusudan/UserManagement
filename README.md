@@ -1,79 +1,80 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# User Management (React Native)
 
-# Getting Started
+## Project Overview
+User Management is a React Native app for viewing, filtering, and managing users. It supports offline-first reads with local SQLite storage and background sync from a GraphQL API.
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+## Architecture
+Data flow: GraphQL → Local SQLite → UI.
 
-## Step 1: Start the Metro Server
+- GraphQL: `listZellerCustomers` fetches remote users.
+- Repository pattern: `UserRepository` encapsulates all SQLite reads/writes.
+- Zustand store: holds user list and UI state (loading/refreshing/search/tab).
+- Hooks: `useUsers` centralizes loading, refresh, search, and CRUD interactions and writes to the store.
+- UI: screens and components consume the hook state without direct data access.
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+This separation keeps data access, business logic, and presentation cleanly isolated.
 
-To start Metro, run the following command from the _root_ of your React Native project:
+## Form Validation
+- Name is required and must contain only alphabets and spaces.
+- Name must be 50 characters or fewer.
+- Email is optional; if provided, it must be a valid email format.
+- User type (Admin/Manager) is required.
 
+## Testing Strategy
+- Unit tests cover pure business logic (validation, filtering, mapping).
+- Integration tests cover core actions like add, update, and delete.
+- Detox E2E tests are not included due to the additional native setup required.
+
+## Tech Stack
+- React Native (0.74)
+- TypeScript
+- Zustand
+- SQLite (`react-native-sqlite-storage`)
+- GraphQL (AWS/AppSync style via `aws-amplify`)
+- FlashList (`@shopify/flash-list`)
+- PagerView (`react-native-pager-view`)
+- React Navigation (`@react-navigation/native`, `@react-navigation/native-stack`)
+- Jest
+
+## Setup & Run
+
+Install dependencies:
 ```bash
-# using npm
-npm start
-
-# OR using Yarn
-yarn start
+npm install
 ```
 
-## Step 2: Start your Application
+Configure AWS exports:
+Create a new file named `aws-exports.js` in the project root by copying the
+structure from `aws-exports.example.js`, then replace the example values with
+your real AppSync config (`aws_appsync_graphqlEndpoint`, `aws_appsync_region`,
+`aws_appsync_authenticationType`, `aws_appsync_apiKey`).
+`aws-exports.js` is git-ignored to avoid committing secrets.
 
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
-
-### For Android
-
+iOS pods:
 ```bash
-# using npm
-npm run android
-
-# OR using Yarn
-yarn android
+cd ios && pod install
 ```
 
-### For iOS
-
+Run the app:
 ```bash
-# using npm
 npm run ios
-
-# OR using Yarn
-yarn ios
+# or
+npm run android
 ```
 
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
+Run tests:
+```bash
+npm run test -- --runInBand
+```
 
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
+Lint:
+```bash
+npm run lint
+```
 
-## Step 3: Modifying your App
-
-Now that you have successfully run the app, let's modify it.
-
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
-
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## Key Design Decisions
+- SQLite for offline support and fast local reads.
+- Repository pattern to keep SQL out of UI and simplify testing.
+- `useUsers` hook as a single source of user-related state and logic.
+- Zustand for lightweight, minimal-boilerplate state management with easy-to-test stores.
+- Tabs + PagerView + animation for a smooth, swipeable user segmentation UI.
